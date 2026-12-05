@@ -700,6 +700,10 @@ class CreateAdminInvitationForm extends Form
 
 ![[Screenshot 2026-11-03 053624.png]]
 
+`آدرس مرجع`
+`https://chatgpt.com/c/6aeec436-c668-83eb-a620-7e0d282839ea`
+```
+```
 ## مرحله اول: ساخت Mailable
 
 در Laravel هر نوع ایمیل را بهتر است با یک کلاس مستقل از نوع Mailable مدیریت کنیم. این کار باعث می‌شود منطق ارسال از قالب HTML ایمیل جدا باشد.
