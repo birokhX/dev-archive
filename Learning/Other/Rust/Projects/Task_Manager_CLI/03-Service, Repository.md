@@ -395,27 +395,7 @@ let mut task = self.repository
 
 جریان اتفاقات:
 
-**Repository**
-
-جستجوی Task با ID
-
-**Option
-
-**Some(Task)**
-
-ادامه عملیات
-
-**None**
-
-NotFound
-
-**task.rename(title)**
-
-اعتبارسنجی و تغییر عنوان
-
-**repository.update(task)**
-
-ذخیره تغییرات
+![[Screenshot From 2026-12-21 13-54-15.png]]
 
 اینجا `?` دو بار استفاده شده است:
 
@@ -561,7 +541,7 @@ cargo test
 4. در این کد:
     
 
-```
+```rust
 let task = self.repository
     .find_by_id(id)?
     .ok_or(RepositoryError::NotFound(id))?;
@@ -572,3 +552,295 @@ let task = self.repository
 **مرحله بعدی:** پیاده‌سازی `JsonTaskRepository` با `serde_json`، مدیریت فایل، خواندن و نوشتن امن اطلاعات و اتصال آن به همین Service، بدون تغییر منطق تجاری.
 
 هدف این است که دقیقاً درک کنی چطور یک Trait باعث می‌شود بتوانیم پیاده‌سازی ذخیره‌سازی را عوض کنیم، بدون اینکه Service را بازنویسی کنیم.
+
+
+let task = self.repository .find_by_id(id)? .ok_or(RepositoryError::NotFound(id))?; اینو درست نفهیمدم که داره چه اتفاقی میفته چرا از ok_or استفاده شده و چرا ورودیش یک‌ ارور برمیگردونه و علامت های سوال رو هم توضیح بده
+
+این قسمت یکی از مهم‌ترین الگوهای Rust است. اگر این را درست بفهمی، کار با `Option`، `Result` و مدیریت خطا در پروژه‌های واقعی برایت خیلی راحت‌تر می‌شود.
+
+بیاییم خط‌به‌خط بازش کنیم.
+
+## **۱. ابتدا ببینیم find_by_id چه چیزی برمی‌گرداند**
+
+در Repository این متد را داریم:
+
+```
+fn find_by_id(&self, id: u64) -> Result<Option<Task>, RepositoryError>;
+```
+
+نوع خروجی آن این است:
+
+```
+Result<Option<Task>, RepositoryError>
+```
+
+یعنی دو لایه داریم:
+
+![[Screenshot From 2026-12-21 14-18-24.png]]
+
+پس سه حالت مهم داریم:
+
+|خروجی|مفهوم|
+|---|---|
+|`Ok(Some(task))`|عملیات موفق و Task پیدا شده|
+|`Ok(None)`|عملیات موفق ولی Task پیدا نشده|
+|`Err(error)`|خود عملیات Repository با خطا مواجه شده|
+
+تفاوت مهم:
+
+**پیدا نشدن Task الزاماً خطا نیست.** ممکن است صرفاً هیچ رکوردی با آن ID وجود نداشته باشد.
+
+اما مثلاً اگر خواندن فایل دیتابیس با مشکل مواجه شود، آن یک خطای واقعی است.
+
+## **۲. حالا ok_or چه کاری انجام می‌دهد؟**
+
+فرض کن این کد را داریم:
+
+```rust
+let task = self.repository.find_by_id(id)?;
+```
+
+بعد از اجرای `?` اول، خروجی ما دیگر `Result` نیست.
+
+نوع خروجی:
+
+```rust
+Option<Task>
+```
+
+یعنی هنوز دو حالت داریم:
+
+```rust
+Some(task)
+```
+
+یا:
+
+```rust
+None
+```
+
+اما ما در متد `update_title` نیاز داریم که حتماً یک Task داشته باشیم.
+
+اینجاست که `ok_or` وارد می‌شود:
+
+```rust
+.ok_or(RepositoryError::NotFound(id))?
+```
+
+متد `ok_or` یک `Option` را به `Result` تبدیل می‌کند.
+
+قاعده آن:
+
+|ورودی|خروجی|
+|---|---|
+|`Some(value)`|`Ok(value)`|
+|`None`|`Err(error)`|
+
+مثلاً:
+
+```rust
+let value = Some(100);
+
+let result = value.ok_or("Value not found");
+```
+
+نتیجه:
+
+```rust
+Ok(100)
+```
+
+حالا اگر:
+
+```rust
+let value: Option<i32> = None;
+
+let result = value.ok_or("Value not found");
+```
+
+نتیجه:
+
+```rust
+Err("Value not found")
+```
+
+**چرا ورودی** `ok_or` **یک Error است؟**
+
+چون Rust باید بداند اگر مقدار `None` بود، چه خطایی تولید کند.
+
+تو داری به Rust می‌گویی:
+
+«اگر مقدار وجود داشت، آن را داخل `Ok` قرار بده؛ اگر وجود نداشت، این خطا را داخل `Err` قرار بده.»
+
+نکته: `ok_or` خود خطا را برنمی‌گرداند؛ بلکه یک `Result` می‌سازد که در حالت `None` حاوی آن خطاست.
+
+## **۳. علامت سؤال** `?` **دقیقاً چه می‌کند؟**
+
+این عملگر دو رفتار مهم دارد:
+
+برای `Result`:
+
+- اگر `Ok(value)` باشد، مقدار داخل آن را استخراج می‌کند.
+    
+- اگر `Err(error)` باشد، خطا را از تابع فعلی برمی‌گرداند.
+    
+
+برای `Option`:
+
+- اگر `Some(value)` باشد، مقدار را استخراج می‌کند.
+    
+- اگر `None` باشد، `None` را از تابع فعلی برمی‌گرداند.
+    
+
+مثال:
+
+```rust
+fn get_number() -> Result<i32, String> {
+    let value: Result<i32, String> = Ok(100);
+
+    let number = value?;
+
+    Ok(number)
+}
+```
+
+اگر `value` برابر `Ok(100)` باشد، متغیر `number` برابر ۱۰۰ می‌شود.
+
+اما اگر `value` برابر `Err("Failed")` باشد، اجرای تابع همان‌جا متوقف شده و خطا برمی‌گردد.
+
+## **۴. حالا کل کد را باز کنیم**
+
+کد اصلی:
+
+```rust
+let task = self.repository
+    .find_by_id(id)?
+    .ok_or(RepositoryError::NotFound(id))?;
+```
+
+این کد را به سه مرحله تقسیم می‌کنیم.
+
+**مرحله اول:**
+
+```rust
+let result = self.repository.find_by_id(id)?;
+```
+
+فرض کن خروجی:
+
+```rust
+Ok(Some(task))
+```
+
+باشد.
+
+بعد از `?`:
+
+```rust
+Some(task)
+```
+
+**مرحله دوم:**
+
+```rust
+let result = result.ok_or(
+    RepositoryError::NotFound(id)
+);
+```
+
+اگر ورودی `Some(task)` باشد:
+
+```rust
+Ok(task)
+```
+
+اگر ورودی `None` باشد:
+
+```rust
+Err(RepositoryError::NotFound(id))
+```
+
+**مرحله سوم:**
+
+```rust
+let task = result?;
+```
+
+اگر `Ok(task)` باشد، خود Task استخراج می‌شود.
+
+اگر `Err` باشد، خطا از تابع `update_title` برمی‌گردد.
+
+در نهایت:
+
+```rust
+let task: Task = ...;
+```
+
+یعنی متغیر `task` قطعاً یک Task معتبر دارد.
+
+## **۵. مقایسه با روش طولانی‌تر**
+
+حالا همان منطق را بدون `?` و `ok_or` بنویسیم:
+
+```rust
+let result = self.repository.find_by_id(id);
+
+let task = match result {
+    Ok(Some(task)) => task,
+
+    Ok(None) => {
+        return Err(
+            TaskServiceError::Repository(
+                RepositoryError::NotFound(id)
+            )
+        );
+    }
+
+    Err(error) => {
+        return Err(TaskServiceError::Repository(error));
+    }
+};
+```
+
+این کد دقیقاً همان منطق را اجرا می‌کند.
+
+پس کد قبلی در واقع خلاصه و خواناتر همین عملیات است.
+
+## **۶. تمرین برای اطمینان از یادگیری**
+
+این سه سؤال را جواب بده:
+
+**سؤال اول:**
+
+خروجی این کد چیست؟
+
+```rust
+let value = Some(50);
+
+let result = value.ok_or("Not found");
+```
+
+**سؤال دوم:**
+
+در این کد چه اتفاقی می‌افتد؟
+
+```rust
+let value: Option<i32> = None;
+
+let number = value?;
+```
+
+فرض کن تابعی که این کد داخل آن قرار دارد خروجی `Result<i32, String>` دارد.
+
+**سؤال سوم:**
+
+اگر این قسمت را حذف کنیم چه اتفاقی می‌افتد؟
+
+```rust
+.ok_or(RepositoryError::NotFound(id))?
+```
+
+آیا هنوز می‌توانیم مستقیماً از `task` استفاده کنیم؟
+
+**یک نکته را به خاطر بسپار:** در Rust، `Option` برای بیان نبودن مقدار است و `Result` برای بیان موفقیت یا شکست یک عملیات. ترکیب این دو در پروژه‌های واقعی بسیار رایج است.
