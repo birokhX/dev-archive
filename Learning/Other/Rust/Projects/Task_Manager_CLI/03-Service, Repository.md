@@ -44,7 +44,7 @@ src/
 
 فایل `src/task/repository.rs`:
 
-```
+```rust
 
 use crate::task::model::Task;
 
@@ -67,7 +67,7 @@ pub trait TaskRepository {
 
 مثلاً در آینده می‌توانیم داشته باشیم:
 
-```
+```rust
 JsonTaskRepository
 SqliteTaskRepository
 InMemoryTaskRepository
@@ -81,7 +81,7 @@ InMemoryTaskRepository
 
 فایل `src/task/service.rs`:
 
-```
+```rust
 
 use crate::error::TaskError;
 use crate::task::model::Task;
@@ -138,7 +138,7 @@ pub enum CreateTaskError {
 
 به این قسمت توجه کن:
 
-```
+```rust
 pub struct TaskService<R> {
     repository: R,
 }
@@ -150,19 +150,19 @@ pub struct TaskService<R> {
 
 مثلاً:
 
-```
+```rust
 TaskService<JsonTaskRepository>
 ```
 
 یا:
 
-```
+```rust
 TaskService<InMemoryTaskRepository>
 ```
 
 این قسمت:
 
-```
+```rust
 impl<R: TaskRepository> TaskService<R>
 ```
 
@@ -193,7 +193,7 @@ impl<R: TaskRepository> TaskService<R>
 
 فایل `src/task/repository.rs`:
 
-```
+```rust
 
 use std::collections::BTreeMap;
 
@@ -305,7 +305,7 @@ BTreeMap<u64, Task>
 
 فایل `src/task/service.rs`:
 
-```
+```rust
 
 use thiserror::Error;
 
@@ -387,7 +387,7 @@ impl<R: TaskRepository> TaskService<R> {
 
 این قسمت را خوب درک کن:
 
-```
+```rust
 let mut task = self.repository
     .find_by_id(id)?
     .ok_or(RepositoryError::NotFound(id))?;
@@ -428,7 +428,7 @@ NotFound
 
 فایل `src/task.rs` را اصلاح کن:
 
-```
+```rust
 pub mod model;
 pub mod repository;
 pub mod service;
@@ -436,14 +436,14 @@ pub mod service;
 
 فایل `src/lib.rs`:
 
-```
+```rust
 pub mod error;
 pub mod task;
 ```
 
 حالا مسیر دسترسی به بخش‌های مختلف مشخص است:
 
-```
+```rust
 use crate::task::model::Task;
 use crate::task::repository::TaskRepository;
 use crate::task::service::TaskService;
@@ -455,7 +455,7 @@ use crate::task::service::TaskService;
 
 در انتهای `service.rs` اضافه کن:
 
-```
+```rust
 
 #[cfg(test)]
 mod tests {
