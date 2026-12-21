@@ -414,6 +414,9 @@ nano ~/.config/kitty/kitty.conf
 
 `# Font font_family JetBrains Mono bold_font auto italic_font auto font_size 11.5 # Window background #111318 foreground #d8dee9 cursor #f5c2e7 cursor_text_color #111318 selection_background #45475a selection_foreground #ffffff # Colors color0 #181825 color1 #f38ba8 color2 #a6e3a1 color3 #f9e2af color4 #89b4fa color5 #cba6f7 color6 #94e2d5 color7 #bac2de color8 #585b70 color9 #f38ba8 color10 #a6e3a1 color11 #f9e2af color12 #89b4fa color13 #cba6f7 color14 #94e2d5 color15 #a6adc8 # Appearance window_padding_width 8 background_opacity 0.97 hide_window_decorations no confirm_os_window_close 0 # Performance scrollback_lines 10000 enable_audio_bell no repaint_delay 8 input_delay 3 sync_to_monitor yes`
 
+```
+# Font font_family JetBrains Mono bold_font auto italic_font auto font_size 11.5 # Window background #111318 foreground #d8dee9 cursor #f5c2e7 cursor_text_color #111318 selection_background #45475a selection_foreground #ffffff # Colors color0 #181825 color1 #f38ba8 color2 #a6e3a1 color3 #f9e2af color4 #89b4fa color5 #cba6f7 color6 #94e2d5 color7 #bac2de color8 #585b70 color9 #f38ba8 color10 #a6e3a1 color11 #f9e2af color12 #89b4fa color13 #cba6f7 color14 #94e2d5 color15 #a6adc8 # Appearance window_padding_width 8 background_opacity 0.97 hide_window_decorations no confirm_os_window_close 0 # Performance scrollback_lines 10000 enable_audio_bell no repaint_delay 8 input_delay 3 sync_to_monitor yes
+```
 برای اجرا:
 
 ```
@@ -1009,3 +1012,63 @@ nano ~/.config/kitty/kitty.conf
 اما توجه کن که با حذف دکوراسیون، ممکن است گرفتن لبه‌ها در بعضی نسخه‌های GNOME دشوار شود.
 
 **یک سؤال:** وقتی موس را روی گوشه پایین و راست Kitty می‌بری، نشانگر تغییر اندازه (فلش دوطرفه) ظاهر می‌شود؟
+
+
+`kitty config`
+```
+# ----------------------------------
+# Minimal macOS-like appearance
+# ----------------------------------
+
+# Font
+font_family      JetBrainsMono Nerd Font
+bold_font        auto
+italic_font      auto
+font_size        12
+
+# Window
+hide_window_decorations no
+background       #1e1e2e
+foreground       #cdd6f4
+background_opacity 1.0
+window_padding_width 18
+window_margin_width  5
+
+# Cursor
+cursor           #f5c2e7
+cursor_text_color #111318
+cursor_shape     beam
+cursor_blink_interval 0.5
+
+# Selection
+selection_background #45475a
+selection_foreground #ffffff
+
+# Misc
+enable_audio_bell no
+confirm_os_window_close 0
+scrollback_lines 10000
+
+# Performance
+repaint_delay    8
+input_delay      3
+sync_to_monitor  yes
+
+# Catppuccin Mocha
+color0  #45475a
+color1  #f38ba8
+color2  #a6e3a1
+color3  #f9e2af
+color4  #89b4fa
+color5  #cba6f7
+color6  #94e2d5
+color7  #bac2de
+color8  #585b70
+color9  #f38ba8
+color10 #a6e3a1
+color11 #f9e2af
+color12 #89b4fa
+color13 #cba6f7
+color14 #94e2d5
+color15 #a6adc8
+```

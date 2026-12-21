@@ -1,0 +1,6 @@
+niri:
+  Installed: (none)
+  Candidate: 26.04ppa1
+  Version table:
+     26.04ppa1 500
+        500 https://ppa.launchpadcontent.net/duxlabs/dux-repo/ubuntu resolute/main amd64 Packages
