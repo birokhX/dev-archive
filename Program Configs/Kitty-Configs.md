@@ -1016,59 +1016,93 @@ nano ~/.config/kitty/kitty.conf
 
 `kitty config`
 ```
-# ----------------------------------
-# Minimal macOS-like appearance
-# ----------------------------------
+
+# ==========================================
+# KITTY - MODERN MIDNIGHT V3
+# High Contrast / Rich Colors
+# ==========================================
 
 # Font
-font_family      JetBrainsMono Nerd Font
-bold_font        auto
-italic_font      auto
-font_size        12
+font_family JetBrainsMono Nerd Font
+bold_font auto
+italic_font auto
+font_size 12
 
 # Window
 hide_window_decorations no
-background       #1e1e2e
-foreground       #cdd6f4
+background #111522
+foreground #f0f3ff
 background_opacity 1.0
+
 window_padding_width 18
-window_margin_width  5
+window_margin_width 5
+
+remember_window_size yes
+initial_window_width 120c
+initial_window_height 32c
 
 # Cursor
-cursor           #f5c2e7
-cursor_text_color #111318
-cursor_shape     beam
+cursor #b0c8ff
+cursor_text_color #111522
+cursor_shape beam
 cursor_blink_interval 0.5
 
 # Selection
-selection_background #45475a
+selection_background #52658e
 selection_foreground #ffffff
+
+# Scrollback
+scrollback_lines 10000
+wheel_scroll_multiplier 3.0
+touch_scroll_multiplier 2.0
 
 # Misc
 enable_audio_bell no
 confirm_os_window_close 0
-scrollback_lines 10000
+allow_remote_control no
 
 # Performance
-repaint_delay    8
-input_delay      3
-sync_to_monitor  yes
+repaint_delay 8
+input_delay 3
+sync_to_monitor yes
 
-# Catppuccin Mocha
-color0  #45475a
-color1  #f38ba8
-color2  #a6e3a1
-color3  #f9e2af
-color4  #89b4fa
-color5  #cba6f7
-color6  #94e2d5
-color7  #bac2de
-color8  #585b70
-color9  #f38ba8
-color10 #a6e3a1
-color11 #f9e2af
-color12 #89b4fa
-color13 #cba6f7
-color14 #94e2d5
-color15 #a6adc8
+# Tab Bar
+tab_bar_edge bottom
+tab_bar_style powerline
+tab_powerline_style round
+tab_title_template "{title}"
+
+active_tab_foreground #111522
+active_tab_background #b0c8ff
+inactive_tab_foreground #d0d9f0
+inactive_tab_background #252d43
+
+# URL
+url_color #a5c5ff
+url_style curly
+
+# Normal Colors
+color0  #4b5675
+color1  #ff637f
+color2  #69e695
+color3  #ffd05a
+color4  #75a7ff
+color5  #c38bff
+color6  #50e1d5
+color7  #e8edff
+
+# Bright Colors
+color8  #8996b8
+color9  #ff8298
+color10 #8bffad
+color11 #ffe18a
+color12 #9bc0ff
+color13 #d5aaff
+color14 #7bfff0
+color15 #ffffff
+
+# ==========================================
+# END
+# ==========================================
+
 ```
