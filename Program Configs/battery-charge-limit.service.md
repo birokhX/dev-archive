@@ -4,7 +4,7 @@
 
 این خروجی مهم‌ترین مدرک است:
 
-```
+```bash
 /sys/class/power_supply/BAT0/charge_control_end_threshold
 100
 ```
@@ -15,19 +15,19 @@
 
 این دستور را اجرا کن:
 
-```
+```bash
 echo 80 | sudo tee /sys/class/power_supply/BAT0/charge_control_end_threshold
 ```
 
 حالا مقدار را بررسی کن:
 
-```
+```bash
 cat /sys/class/power_supply/BAT0/charge_control_end_threshold
 ```
 
 باید خروجی زیر را ببینی:
 
-```
+```bash
 80
 ```
 
@@ -52,13 +52,13 @@ cat /sys/class/power_supply/BAT0/charge_control_end_threshold
 
 این دستور را اجرا کن:
 
-```
+```bash
 sudo nano /etc/systemd/system/battery-charge-limit.service
 ```
 
 محتوای زیر را داخل فایل قرار بده:
 
-```
+```text
 [Unit]
 Description=ASUS Battery Charge Limit
 After=systemd-udev-settle.service
@@ -76,7 +76,7 @@ WantedBy=multi-user.target
 
 حالا سرویس را فعال کن:
 
-```
+```bash
 sudo systemctl daemon-reload
 
 sudo systemctl enable --now battery-charge-limit.service
@@ -86,13 +86,13 @@ sudo systemctl enable --now battery-charge-limit.service
 
 وضعیت سرویس:
 
-```
+```bash
 systemctl status battery-charge-limit.service
 ```
 
 مقدار محدودیت:
 
-```
+```bash
 cat /sys/class/power_supply/BAT0/charge_control_end_threshold
 ```
 

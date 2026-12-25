@@ -209,7 +209,7 @@ pub mod model;
 
 ابتدا خطاهای مربوط به دامنه وظایف را تعریف می‌کنیم:
 
-```
+```rust
 use thiserror::Error;
 
 #[derive(Debug, Error)]

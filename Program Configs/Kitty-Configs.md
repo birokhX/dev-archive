@@ -1106,3 +1106,185 @@ color15 #ffffff
 # ==========================================
 
 ```
+
+`.zshrc`
+```
+eval "$(starship init zsh)"
+eval "$(zoxide init zsh)"
+
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -lah --icons --group-directories-first'
+alias lt='eza --tree --icons'
+
+
+# ==========================================
+# GLOBAL DIRECTORY NAVIGATOR
+# ==========================================
+
+function fcd() {
+    local root="${1:-/}"
+    local selected
+
+    selected=$(
+        fdfind \
+            --type d \
+            --hidden \
+            --no-ignore \
+            --exclude .git \
+            --exclude node_modules \
+            --exclude vendor \
+            --exclude target \
+            --exclude .venv \
+            --exclude venv \
+            --exclude .cache \
+            --exclude __pycache__ \
+            --exclude proc \
+            --exclude sys \
+            --exclude dev \
+            --exclude run \
+            --exclude tmp \
+            . "$root" 2>/dev/null |
+        fzf \
+            --height=90% \
+            --layout=reverse \
+            --border=rounded \
+            --info=inline \
+            --prompt="Directory ❯ " \
+            --header="Type to search | Enter: Open | Esc: Cancel" \
+            --preview='eza --icons --color=always -la -- {} 2>/dev/null || ls -la --color=always -- {}' \
+            --preview-window=right,50%,border-left
+    )
+
+    if [[ -n "$selected" ]]; then
+        cd -- "$selected"
+        zle reset-prompt
+    fi
+}
+
+# Register Zsh widget
+zle -N fcd
+bindkey '^G' fcd
+
+# ==========================================
+# NAVIGATION SHORTCUTS
+# ==========================================
+
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias c='clear'
+
+# ==========================================
+# GIT CONFIGURATION & ALIASES
+# ==========================================
+
+# Status
+alias gs='git status -sb'
+alias gss='git status'
+alias gsw='git status --short'
+
+# Add / Commit
+alias ga='git add'
+alias gaa='git add --all'
+alias gap='git add --patch'
+alias gc='git commit'
+alias gcm='git commit -m'
+alias gca='git commit --amend'
+alias gcan='git commit --amend --no-edit'
+
+# Diff
+alias gd='git diff'
+alias gds='git diff --staged'
+alias gdc='git diff --cached'
+alias gdh='git diff HEAD'
+
+# Log
+alias gl='git log --oneline --decorate -15'
+alias gla='git log --oneline --decorate --all --graph'
+alias glg='git log --graph --oneline --decorate --all'
+alias glast='git log -1 HEAD --stat'
+
+# Branch
+alias gb='git branch'
+alias gba='git branch -a'
+alias gbd='git branch -d'
+alias gbD='git branch -D'
+alias gbm='git branch -m'
+
+# Checkout / Switch
+alias gco='git checkout'
+alias gswc='git switch'
+alias gswb='git switch -c'
+
+# Merge / Rebase
+alias gm='git merge'
+alias gma='git merge --abort'
+alias gr='git rebase'
+alias gri='git rebase -i'
+alias gra='git rebase --abort'
+alias grc='git rebase --continue'
+
+# Remote
+alias grv='git remote -v'
+alias gf='git fetch'
+alias gfa='git fetch --all --prune'
+alias gp='git push'
+alias gpl='git pull'
+alias gplr='git pull --rebase'
+
+# Push / Pull
+alias gpu='git push -u origin HEAD'
+alias gpf='git push --force-with-lease'
+
+# Stash
+alias gst='git stash'
+alias gsta='git stash apply'
+alias gstp='git stash pop'
+alias gstl='git stash list'
+alias gstd='git stash drop'
+
+# Reset / Restore
+alias grh='git reset HEAD'
+alias grhh='git reset --hard HEAD'
+alias grs='git restore'
+alias grss='git restore --staged'
+
+# Tags
+alias gt='git tag'
+alias gta='git tag -a'
+alias gtd='git tag -d'
+
+# Cherry-pick
+alias gcp='git cherry-pick'
+alias gcpa='git cherry-pick --abort'
+alias gcpc='git cherry-pick --continue'
+
+# Cleanup
+alias gclean='git clean -fd'
+
+# Git configuration
+alias gconf='git config --list --show-origin'
+alias gignore='git status --ignored --short'
+alias gundo='git reset --soft HEAD~1'
+
+# Open repository root
+alias groot='cd "$(git rev-parse --show-toplevel)"'
+
+# History configuration
+HISTFILE=$HOME/.cache/zsh/history
+HISTSIZE=50000
+SAVEHIST=50000
+
+setopt APPEND_HISTORY
+setopt INC_APPEND_HISTORY
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_DUPS
+setopt HIST_REDUCE_BLANKS
+
+# Autosuggestions
+ZSH_AUTOSUGGEST_STRATEGY=(history)
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#666666'
+
+source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+```
