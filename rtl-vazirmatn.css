@@ -1,0 +1,166 @@
+/*
+  Obsidian RTL + Vazirmatn + LTR code
+  Save as: .obsidian/snippets/rtl-vazirmatn.css
+  Enable it from Settings → Appearance → CSS snippets.
+
+  Requirement:
+  Install "Vazirmatn" on your operating system first, then restart Obsidian.
+*/
+
+/* ---------- Font variables ---------- */
+:root {
+  --rtl-font: "Vazirmatn", "Vazir", sans-serif;
+  --code-font: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+}
+
+/* ---------- App typography: Persian-friendly font ---------- */
+body,
+.workspace,
+.workspace *,
+.markdown-reading-view,
+.markdown-source-view,
+.mod-cm6 .cm-editor {
+  font-family: var(--rtl-font);
+}
+
+/* Keep icon glyphs supplied by Obsidian's icon font intact. */
+svg,
+svg *,
+.icon,
+[class^="lucide-"],
+[class*=" lucide-"] {
+  font-family: inherit;
+}
+
+/* ---------- Reading view: prose RTL ---------- */
+.markdown-reading-view,
+.markdown-reading-view .markdown-preview-sizer,
+.markdown-reading-view .markdown-rendered,
+.markdown-reading-view .markdown-rendered p,
+.markdown-reading-view .markdown-rendered li,
+.markdown-reading-view .markdown-rendered blockquote,
+.markdown-reading-view .markdown-rendered h1,
+.markdown-reading-view .markdown-rendered h2,
+.markdown-reading-view .markdown-rendered h3,
+.markdown-reading-view .markdown-rendered h4,
+.markdown-reading-view .markdown-rendered h5,
+.markdown-reading-view .markdown-rendered h6 {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Lists: keep markers on the RTL side. */
+.markdown-reading-view .markdown-rendered ul,
+.markdown-reading-view .markdown-rendered ol {
+  direction: rtl;
+  padding-inline-start: 0;
+  padding-inline-end: 2em;
+}
+
+/* Quotes and callouts should follow the prose direction. */
+.markdown-reading-view .markdown-rendered blockquote,
+.markdown-reading-view .callout,
+.markdown-reading-view .callout-content {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Tables: RTL layout, but preserve natural alignment of cell content. */
+.markdown-reading-view .markdown-rendered table {
+  direction: rtl;
+  width: 100%;
+}
+.markdown-reading-view .markdown-rendered th,
+.markdown-reading-view .markdown-rendered td {
+  text-align: right;
+}
+
+/* ---------- Source mode / Live Preview: prose RTL ---------- */
+.markdown-source-view.mod-cm6 .cm-content {
+  direction: rtl;
+  text-align: right;
+}
+
+.markdown-source-view.mod-cm6 .cm-line {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Keep headings, lists, quotes and ordinary Markdown text RTL. */
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock):not(:has(.cm-inline-code)) {
+  text-align: right;
+}
+
+/* ---------- Code: always LTR and monospace ---------- */
+/* Reading view fenced code blocks */
+.markdown-reading-view .markdown-rendered pre,
+.markdown-reading-view .markdown-rendered pre code {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: plaintext;
+  font-family: var(--code-font) !important;
+}
+
+/* Inline code in reading view */
+.markdown-reading-view .markdown-rendered :not(pre) > code,
+.markdown-reading-view .markdown-rendered code:not(pre code) {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  font-family: var(--code-font) !important;
+}
+
+/* Live Preview fenced code blocks */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock span,
+.markdown-source-view.mod-cm6 .cm-line:has(.cm-hmd-codeblock) {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+  font-family: var(--code-font) !important;
+}
+
+/* Inline code in Live Preview */
+.markdown-source-view.mod-cm6 .cm-inline-code,
+.markdown-source-view.mod-cm6 .cm-inline-code span,
+.markdown-source-view.mod-cm6 .cm-formatting-code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--code-font) !important;
+}
+
+/* ---------- Embedded content and special blocks ---------- */
+/* Keep mathematical expressions and diagrams LTR by default. */
+.markdown-reading-view .math,
+.markdown-reading-view mjx-container,
+.markdown-reading-view .mermaid,
+.markdown-source-view.mod-cm6 .math,
+.markdown-source-view.mod-cm6 .cm-math {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* URLs and email addresses are easier to read LTR. */
+.markdown-reading-view a,
+.markdown-source-view.mod-cm6 .cm-link,
+.markdown-source-view.mod-cm6 .cm-url {
+  unicode-bidi: plaintext;
+}
+
+/* Preserve RTL text in the editor while keeping checkboxes aligned naturally. */
+.markdown-reading-view .task-list-item,
+.markdown-source-view.mod-cm6 .HyperMD-task-line {
+  direction: rtl;
+  text-align: right;
+}
+
+/* ---------- Optional: file explorer and side panes ---------- */
+/* Uncomment if you also want navigation/file names right-aligned.
+.nav-files-container,
+.nav-folder-title,
+.nav-file-title,
+.workspace-tab-header-inner-title {
+  direction: rtl;
+  text-align: right;
+}
+*/
