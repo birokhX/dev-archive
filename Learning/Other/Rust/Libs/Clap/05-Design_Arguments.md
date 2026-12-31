@@ -10,7 +10,7 @@
 
 اول مشخص کنیم کاربر هنگام ساخت Task به چه ورودی‌هایی نیاز دارد:
 
-```
+```bash
 task add \
   --title "Learn Rust" \
   --priority high \
@@ -30,7 +30,7 @@ task add \
 
 ### **پیاده‌سازی**
 
-```
+```rust
 use clap::{Parser, Subcommand, ValueEnum};
 
 #[derive(Parser)]
@@ -122,7 +122,7 @@ default_value_t = Priority::Medium
 
 مثلاً:
 
-```
+```bash
 task list --status pending
 task list --priority high
 task list --sort-by created
@@ -130,7 +130,7 @@ task list --sort-by created
 
 برای این کار بهتر است از Enum استفاده کنیم.
 
-```
+```rust
 #[derive(Debug, Clone, ValueEnum)]
 enum Status {
     Pending,
@@ -148,7 +148,7 @@ enum SortBy {
 
 حالا دستور List:
 
-```
+```rust
 #[derive(Subcommand)]
 enum Commands {
     List {
@@ -282,7 +282,7 @@ task search "rust" --status pending
 
 کد:
 
-```
+```rust
 Search {
     query: String,
 
@@ -299,7 +299,7 @@ Search {
 
 حالا تمام این دستورها را کنار هم قرار بده:
 
-```
+```rust
 
 use clap::{Parser, Subcommand, ValueEnum};
 
